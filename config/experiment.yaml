@@ -1,1 +1,20 @@
-# batch_size=500, n_batches=40, onset=15, seeds, tau (shared, FROZEN Day 1)
+split_seed: 42
+n_batches: 40
+batch_size: 500
+onset: 15
+tau_delta_auc: 0.02        # harm threshold, to freeze with B and C
+
+seeds:
+  tuning: [1000, 1001, 1002, 1003, 1004]
+  reporting: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+
+paths:
+  pools: data/pools
+  runs: outputs/runs
+  batches: outputs/batches
+
+
+shap_tiers:
+  high: [contract, tenure_months, monthly_charges, internet_service]
+  low: [gender, phone_service, streaming_movies, total_charges]

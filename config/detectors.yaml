@@ -1,1 +1,5 @@
-# PSI 0.1/0.2, KS alpha 0.05, Bonferroni on/off (A)
+psi_bins: 10
+psi_warn: 0.1
+psi_alert: 0.2
+ks_alpha: 0.05
+bonferroni: true
