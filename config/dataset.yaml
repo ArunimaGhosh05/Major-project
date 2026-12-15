@@ -1,0 +1,16 @@
+dataset: ibm_telco_churn
+raw_path: data/raw/Telco_customer_churn.csv
+target: churn_value
+drop_cols: [customerid, count, country, state, city, zip_code, lat_long,
+            latitude, longitude, churn_label, churn_score, churn_reason, cltv]
+numeric: [tenure_months, monthly_charges, total_charges]
+categorical: [gender, senior_citizen, partner, dependents, phone_service,
+              multiple_lines, internet_service, online_security, online_backup,
+              device_protection, tech_support, streaming_tv, streaming_movies,
+              contract, paperless_billing, payment_method]
+pools: {train: 0.5, tuning: 0.2, monitoring: 0.3}
+split_seed: 42
+segments:
+  contract_mtm:  {col: contract, value: "Month-to-month"}
+  fiber:         {col: internet_service, value: "Fiber optic"}
+  senior:        {col: senior_citizen, value: "Yes"}
