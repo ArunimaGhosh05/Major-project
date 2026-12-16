@@ -7,7 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 import yaml
-from scipy.stats import ks_2samp, chisquare
+from src.data_layer.logger import make_run_record, make_batch_record, write_run, write_reports
+from src.detectors.report import Reference, build_report
 
 from src.common.seed import make_rng
 from src.data_layer.stream import build_stream
@@ -26,6 +27,7 @@ def read_pool(name):  # change here if pools are parquet
 
 train, mon = read_pool("train"), read_pool("monitoring")
 ref = RefStats.from_pool(train, ds)
+dref = Reference(train, ds, det)
 numeric, categorical = ds["numeric"], ds["categorical"]
 
 
@@ -79,14 +81,16 @@ for seed, (name, tier, cfg) in enumerate(PILOT):
     for control in (False, True):
         run_cfg = None if control else cfg
         run_id = f"{name}_s{seed}_{'ctl' if control else 'inj'}"
-        brecs, pre_alarm, first_hit, hit_feats = [], 0, None, []
+        brecs, reports, pre_alarm, first_hit, hit_feats = [], [], 0, None, []
         for i, b in enumerate(stream):
             drifted = (not control) and i >= exp["onset"]
             strength = 1.0 if drifted else 0.0
             nb, info = inject(b, run_cfg, strength, ref,
                               make_rng("inject", name, seed, i))
             brecs.append(make_batch_record(i, drifted, strength, info))
-            fired = quick_check(nb)
+            rep = build_report(run_id, i, nb, dref, det)
+            reports.append(rep)
+            fired = rep["flagged_features"]
             if fired and i < exp["onset"]:
                 pre_alarm += 1
             if fired and i >= exp["onset"] and first_hit is None:
@@ -95,6 +99,7 @@ for seed, (name, tier, cfg) in enumerate(PILOT):
         write_run(run, brecs, exp)
         rows.append({"run": run_id, "pre_onset_alarms": pre_alarm,
                      "first_alarm_batch": first_hit, "features": hit_feats[:4]})
+        write_reports(reports, exp)
 
 print(pd.DataFrame(rows).to_string(index=False))
 print("\nPASS if: controls have few alarms (expect about 5% of batches),",
