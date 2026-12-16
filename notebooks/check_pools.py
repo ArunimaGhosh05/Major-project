@@ -3,7 +3,7 @@ from scipy.stats import ks_2samp, chi2_contingency
 
 ds = yaml.safe_load(open("config/dataset.yaml"))
 tr = pd.read_csv("data/pools/train.csv")
-mo = pd.read_csv("data/pools/monitoring.csv")
+mo = pd.read_csv("data/pools/tuning.csv")
 
 rows = []
 for f in ds["numeric"]:
