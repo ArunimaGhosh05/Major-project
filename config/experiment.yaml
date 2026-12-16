@@ -13,7 +13,9 @@ paths:
   pools: data/pools
   runs: outputs/runs
   batches: outputs/batches
+  reports: outputs/reports
 
+reports: outputs/reports
 
 shap_tiers:
   high: [contract, tenure_months, monthly_charges, internet_service]

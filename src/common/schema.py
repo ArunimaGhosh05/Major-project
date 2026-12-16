@@ -21,3 +21,13 @@ def validate_run(run):
 
 def validate_batch(rec):
     _check(rec, BATCH_KEYS, "batch record")
+
+REPORT_KEYS = ["run_id", "batch", "features", "flagged_features"]
+FEATURE_KEYS = ["feature", "type", "method", "score", "threshold",
+                "p_value", "missing_frac", "drift_detected"]
+
+
+def validate_report(rep):
+    _check(rep, REPORT_KEYS, "report")
+    for rec in rep["features"]:
+        _check(rec, FEATURE_KEYS, "feature record")

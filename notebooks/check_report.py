@@ -24,3 +24,12 @@ shifted, _ = inject(clean, {"cause": "covariate", "severity": "high",
 for name, b in [("clean", clean), ("shifted", shifted)]:
     r = build_report("check", 0, b, ref, det)
     print(name, r["flagged_features"], len(r["features"]), "records")
+
+from src.data_layer.logger import write_reports
+write_reports([r], exp)
+
+miss, _ = inject(clean, {"cause": "data_quality", "severity": "low",
+                         "features": ["monthly_charges"], "dq_mode": "missing"},
+                 1.0, rs, make_rng("t", 3))
+rm = build_report("check", 0, miss, ref, det)
+print("missing", rm["flagged_features"])

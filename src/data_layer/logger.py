@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from src.common.schema import validate_run, validate_batch
+from src.common.schema import validate_report
 
 
 def make_run_record(run_id, seed, cfg, exp, tier=None, pool="monitoring"):
@@ -48,3 +49,11 @@ def write_run(run, batch_records, exp):
         validate_batch(r)
     _dump(run, Path(exp["paths"]["runs"]) / f"run_{run['run_id']}.json")
     _dump(batch_records, Path(exp["paths"]["batches"]) / f"run_{run['run_id']}.json")
+
+def write_reports(reports, exp):
+    """All batch reports of one run go in one file: a list of 40 reports.
+    Same layout as runs/ and batches/: one file per run."""
+    for rep in reports:
+        validate_report(rep)
+    run_id = reports[0]["run_id"]
+    _dump(reports, Path(exp["paths"]["reports"]) / f"run_{run_id}.json")
