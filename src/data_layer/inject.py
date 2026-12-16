@@ -52,7 +52,7 @@ def inject(batch, cfg, strength, ref, rng):
         for f in cfg["features"]:
             if f in ref.numeric:
                 d = PARAMS["covariate"]["delta_sigma"][sev] * strength * cfg.get("direction", 1)
-                out.loc[idx, f] = out.loc[idx, f] + d * ref.num_std[f]
+                out.loc[idx, f] = (out.loc[idx, f] + d * ref.num_std[f]).clip(lower=0)
             else:
                 q = PARAMS["covariate"]["cat_move_frac"][sev] * strength
                 move = idx[rng.random(len(idx)) < q]
@@ -75,3 +75,5 @@ def inject(batch, cfg, strength, ref, rng):
         info["label_changed"] = True
 
     return out, info
+
+"Numeric shifts are clipped at 0 (valid-value constraint: tenure and charges cannot be negative). No upper bound."
