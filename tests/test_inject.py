@@ -54,3 +54,17 @@ def test_data_quality_makes_missing():
     b = batch()
     out, _ = inject(b, cfg, 1.0, REF, make_rng("i", 5))
     assert out["tenure_months"].isna().sum() > 0
+
+def test_segment_params_independent_of_covariate():
+    from src.data_layer.inject import PARAMS
+    assert PARAMS["segment"]["delta_sigma"]["high"] == PARAMS["covariate"]["delta_sigma"]["high"]
+    assert PARAMS["segment"]["delta_sigma"]["low"] == 0.5   # frozen, must not follow calibration
+
+def test_segment_low_shift_uses_segment_params():
+    cfg = {"cause": "segment", "features": ["monthly_charges"], "severity": "low",
+           "segment": {"name": "contract_mtm", "size_frac": 0.25}}
+    b = batch()
+    out, _ = inject(b, cfg, 1.0, REF, make_rng("i", 6))
+    moved = out["monthly_charges"] != b["monthly_charges"]
+    shift = (out.loc[moved, "monthly_charges"] - b.loc[moved, "monthly_charges"]).mean()
+    assert abs(shift - 0.5 * REF.num_std["monthly_charges"]) < 1e-6    

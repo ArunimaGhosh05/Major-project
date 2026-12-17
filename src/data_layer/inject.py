@@ -2,14 +2,25 @@ from dataclasses import dataclass
 import numpy as np
 from .segments import segment_mask
 
-# low / high severity. Full strength (=1) uses these values.
+import yaml
+from pathlib import Path
+
 PARAMS = {
-    "covariate":    {"delta_sigma":   {"low": 0.5,  "high": 1.5},   # numeric shift in std units
-                     "cat_move_frac": {"low": 0.15, "high": 0.40}},  # share of rows moved to target category
+    "covariate":    {"delta_sigma":   {"low": 0.5,  "high": 1.5},
+                     "cat_move_frac": {"low": 0.15, "high": 0.40}},
+    "segment":      {"delta_sigma":   {"low": 0.5,  "high": 1.5},   # frozen copy of the old covariate values
+                     "cat_move_frac": {"low": 0.15, "high": 0.40}},
     "data_quality": {"missing_frac":  {"low": 0.10, "high": 0.40},
                      "scale_factor":  {"low": 1.5,  "high": 3.0}},
     "concept":      {"flip_p":        {"low": 0.15, "high": 0.40}},
 }
+
+# calibrated low-severity values (written by experiments/01b_calibrate_severity.py)
+_p = Path("config/severity.yaml")
+if _p.exists():
+    for cause, knobs in yaml.safe_load(_p.read_text()).items():
+        for k, v in knobs.items():
+            PARAMS[cause][k]["low"] = v
 
 @dataclass
 class RefStats:
@@ -51,10 +62,10 @@ def inject(batch, cfg, strength, ref, rng):
     if cause in ("covariate", "segment"):
         for f in cfg["features"]:
             if f in ref.numeric:
-                d = PARAMS["covariate"]["delta_sigma"][sev] * strength * cfg.get("direction", 1)
+                d = PARAMS[cause]["delta_sigma"][sev] * strength * cfg.get("direction", 1)
                 out.loc[idx, f] = (out.loc[idx, f] + d * ref.num_std[f]).clip(lower=0)
             else:
-                q = PARAMS["covariate"]["cat_move_frac"][sev] * strength
+                q = PARAMS[cause]["cat_move_frac"][sev] * strength
                 move = idx[rng.random(len(idx)) < q]
                 out.loc[move, f] = cfg.get("target_category", ref.cat_rare[f])
 
