@@ -7,7 +7,7 @@ Run from project root:
 
 Rotation rules (approved):
     feature   = tiers[tier][seed % 4]
-    segment   = [contract_mtm, fiber, senior][seed % 3]
+        segment   = [contract_mtm, fiber][seed % 2]   (skip if feature defines the segment)
     direction = +1 if seed is even else -1   (numeric covariate / segment only)
     data_quality: numeric -> scale, categorical -> missing
     segment and concept use size_frac 0.25
@@ -177,6 +177,6 @@ print("\nMean pre-onset alarm rate (alarms / 15 batches)")
 print(" injected:", round(inj.pre_rate.mean(), 3), "  controls:", round(ctl.pre_rate.mean(), 3))
 print("\nConcept runs: first alarm and features")
 print(df[df.cause == "concept"][["run", "pre_onset_alarms", "first_alarm_batch", "features"]].to_string(index=False))
-print("\nPASS if: runs written = 280 (full run). dq, cov, seg detected in most runs",
-      "(low severity may miss some). concept stays QUIET (detected near 0).",
-      "Control pre-onset alarm rate is low (about 0.05 to 0.12 with Bonferroni on).")
+print("\nPASS if: runs written = 280 (full run). Control pre-onset alarm rate about 0.05 to 0.12.",
+      "This table counts ANY alarm and saturates. Concept equals its control by design.",
+      "Use src/evaluation/detect_metrics.py for feature hit rates.")
