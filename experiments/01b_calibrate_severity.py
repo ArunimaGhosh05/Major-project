@@ -39,11 +39,11 @@ cat_f = [f for f in tier_feats if f in categorical]
 
 KNOBS = {
     "cov_num": dict(cause="covariate", param="delta_sigma", feats=num_f,
-                    ladder=[0.01, 0.02, 0.03, 0.04, 0.05, 0.07]),
+                    ladder=[0.005, 0.01, 0.015, 0.02, 0.03, 0.04]),
     "cov_cat": dict(cause="covariate", param="cat_move_frac", feats=cat_f,
                     ladder=[0.03, 0.04, 0.05, 0.06, 0.07]),
     "dq_num":  dict(cause="data_quality", param="scale_factor", feats=num_f,
-                    dq_mode="scale", ladder=[1.01, 1.02, 1.03, 1.04, 1.05, 1.07, 1.10]),
+                        dq_mode="scale", ladder=[1.005, 1.01, 1.015, 1.02, 1.03, 1.05]),
     "dq_cat":  dict(cause="data_quality", param="missing_frac", feats=cat_f,
                     dq_mode="missing", ladder=[0.03, 0.032, 0.034, 0.036, 0.038, 0.04]),
 }
