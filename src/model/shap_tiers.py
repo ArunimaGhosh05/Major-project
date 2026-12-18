@@ -2,6 +2,7 @@
 import joblib
 import pandas as pd
 import shap
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,25 +18,36 @@ X = X.reindex(columns=features, fill_value=0)
 explainer = shap.TreeExplainer(model)
 shap_values = explainer.shap_values(X)
 
-importance = pd.DataFrame({
-    "feature": features,
-    "importance": abs(shap_values).mean(axis=0)
-})
+ds = yaml.safe_load(open(ROOT / "config/dataset.yaml"))
+orig = ds["numeric"] + ds["categorical"]
 
-importance = importance.sort_values(
-    "importance", ascending=False
-)
+groups = {}
+for f in orig:
+    cols = [i for i, c in enumerate(features) if c == f or c.startswith(f + "_")]
+    groups[f] = cols
 
-importance["tier"] = pd.qcut(
-    importance["importance"].rank(method="first"),
-    q=3,
-    labels=["Low", "Medium", "High"]
-)
+used = [i for v in groups.values() for i in v]
+assert sorted(used) == list(range(len(features))), "a dummy column is unmapped or mapped twice"
+
+rows = []
+for f, cols in groups.items():
+    per_sample = shap_values[:, cols].sum(axis=1)
+    rows.append({
+        "feature": f,
+        "mean_abs_shap": float(abs(per_sample).mean())
+    })
+
+imp = pd.DataFrame(rows).sort_values(
+    "mean_abs_shap", ascending=False
+).reset_index(drop=True)
+
+imp["rank"] = imp.index + 1
+imp["tier"] = "mid"
+imp.loc[:3, "tier"] = "high"
+imp.loc[len(imp) - 4:, "tier"] = "low"
 
 output = ROOT / "outputs"
 output.mkdir(exist_ok=True)
 
-importance.to_csv(output / "shap_importance.csv", index=False)
-
-print(importance)
-print("\nSHAP analysis completed!")
+imp.to_csv(output / "shap_tiers.csv", index=False)
+print(imp)
