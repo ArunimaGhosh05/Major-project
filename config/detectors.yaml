@@ -1,6 +1,6 @@
 psi_bins: 10
 psi_warn: 0.1
-psi_alert: 0.2
+psi_alert: 0.1
 ks_alpha: 0.05
 bonferroni: true
 missing_alert: 0.05
