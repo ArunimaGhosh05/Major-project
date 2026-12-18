@@ -1,0 +1,16 @@
+{
+  "run_id": "dq-highsev-lowtier_s7_ctl",
+  "seed": 7,
+  "is_control": true,
+  "cause": "none",
+  "severity": null,
+  "features": [],
+  "tier": null,
+  "segment": null,
+  "dq_mode": null,
+  "direction": null,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

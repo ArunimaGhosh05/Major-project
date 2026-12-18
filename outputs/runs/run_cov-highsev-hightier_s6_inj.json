@@ -1,0 +1,18 @@
+{
+  "run_id": "cov-highsev-hightier_s6_inj",
+  "seed": 6,
+  "is_control": false,
+  "cause": "covariate",
+  "severity": "high",
+  "features": [
+    "tenure_months"
+  ],
+  "tier": "high",
+  "segment": null,
+  "dq_mode": null,
+  "direction": 1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

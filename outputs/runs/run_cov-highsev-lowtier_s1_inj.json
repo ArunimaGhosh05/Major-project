@@ -1,0 +1,18 @@
+{
+  "run_id": "cov-highsev-lowtier_s1_inj",
+  "seed": 1,
+  "is_control": false,
+  "cause": "covariate",
+  "severity": "high",
+  "features": [
+    "streaming_tv"
+  ],
+  "tier": "low",
+  "segment": null,
+  "dq_mode": null,
+  "direction": 1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

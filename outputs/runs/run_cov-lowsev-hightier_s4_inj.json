@@ -1,0 +1,18 @@
+{
+  "run_id": "cov-lowsev-hightier_s4_inj",
+  "seed": 4,
+  "is_control": false,
+  "cause": "covariate",
+  "severity": "low",
+  "features": [
+    "contract"
+  ],
+  "tier": "high",
+  "segment": null,
+  "dq_mode": null,
+  "direction": 1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "sweep-p05_s6_inj",
+  "seed": 6,
+  "is_control": false,
+  "cause": "segment",
+  "severity": "high",
+  "features": [
+    "tenure_months"
+  ],
+  "tier": "high",
+  "segment": {
+    "name": "contract_mtm",
+    "size_frac": 0.05
+  },
+  "dq_mode": null,
+  "direction": 1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

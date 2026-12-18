@@ -1,0 +1,18 @@
+{
+  "run_id": "cov-lowsev-lowtier_s7_inj",
+  "seed": 7,
+  "is_control": false,
+  "cause": "covariate",
+  "severity": "low",
+  "features": [
+    "phone_service"
+  ],
+  "tier": "low",
+  "segment": null,
+  "dq_mode": null,
+  "direction": 1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

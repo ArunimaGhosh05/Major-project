@@ -1,0 +1,18 @@
+{
+  "run_id": "dq-highsev-hightier_s1_inj",
+  "seed": 1,
+  "is_control": false,
+  "cause": "data_quality",
+  "severity": "high",
+  "features": [
+    "dependents"
+  ],
+  "tier": "high",
+  "segment": null,
+  "dq_mode": "missing",
+  "direction": 1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

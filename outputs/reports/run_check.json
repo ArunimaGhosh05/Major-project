@@ -1,0 +1,231 @@
+[
+  {
+    "run_id": "check",
+    "batch": 0,
+    "features": [
+      {
+        "feature": "tenure_months",
+        "type": "numeric",
+        "method": "PSI",
+        "score": 3.9762033046814302,
+        "threshold": 0.2,
+        "p_value": null,
+        "missing_frac": 0.0,
+        "drift_detected": true
+      },
+      {
+        "feature": "tenure_months",
+        "type": "numeric",
+        "method": "KS",
+        "score": 0.5756887247940926,
+        "threshold": 0.002631578947368421,
+        "p_value": 1.608837814951145e-136,
+        "missing_frac": 0.0,
+        "drift_detected": true
+      },
+      {
+        "feature": "monthly_charges",
+        "type": "numeric",
+        "method": "PSI",
+        "score": 0.013588362066722277,
+        "threshold": 0.2,
+        "p_value": null,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "monthly_charges",
+        "type": "numeric",
+        "method": "KS",
+        "score": 0.05543993183754614,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.13001506976053365,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "total_charges",
+        "type": "numeric",
+        "method": "PSI",
+        "score": 0.02697031954570425,
+        "threshold": 0.2,
+        "p_value": null,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "total_charges",
+        "type": "numeric",
+        "method": "KS",
+        "score": 0.05165464356716842,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.1858856761583052,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "gender",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 0.43492590233422196,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.5095817289775452,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "senior_citizen",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 0.01769245833303341,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.8941830988568721,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "partner",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 0.7173656005820737,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.39700940178562305,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "dependents",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 0.17594291223321928,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.674883273913092,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "phone_service",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 0.022257627861132532,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.8814037852065617,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "multiple_lines",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 0.5067173272801359,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.7761894409631382,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "internet_service",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 1.890406681199868,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.3886005445995238,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "online_security",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 1.6021506878684997,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.4488460406421265,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "online_backup",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 1.581359974325343,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.4535362915488951,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "device_protection",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 1.6036791786252922,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.44850314317554607,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "tech_support",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 2.026575877582618,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.3630234164063701,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "streaming_tv",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 2.492413951833485,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.28759358003969737,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "streaming_movies",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 5.355396517218252,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.06872115056777038,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "contract",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 1.3654628037636236,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.5052351058621192,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "paperless_billing",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 1.310056496818544,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.25238442655926957,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      },
+      {
+        "feature": "payment_method",
+        "type": "categorical",
+        "method": "chi2",
+        "score": 3.865191060652843,
+        "threshold": 0.002631578947368421,
+        "p_value": 0.27639383442699506,
+        "missing_frac": 0.0,
+        "drift_detected": false
+      }
+    ],
+    "flagged_features": [
+      "tenure_months"
+    ]
+  }
+]

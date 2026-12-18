@@ -1,0 +1,18 @@
+{
+  "run_id": "dq-highsev-lowtier_s3_inj",
+  "seed": 3,
+  "is_control": false,
+  "cause": "data_quality",
+  "severity": "high",
+  "features": [
+    "phone_service"
+  ],
+  "tier": "low",
+  "segment": null,
+  "dq_mode": "missing",
+  "direction": 1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

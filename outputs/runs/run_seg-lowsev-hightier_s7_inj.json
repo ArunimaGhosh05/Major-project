@@ -1,0 +1,21 @@
+{
+  "run_id": "seg-lowsev-hightier_s7_inj",
+  "seed": 7,
+  "is_control": false,
+  "cause": "segment",
+  "severity": "low",
+  "features": [
+    "monthly_charges"
+  ],
+  "tier": "high",
+  "segment": {
+    "name": "fiber",
+    "size_frac": 0.25
+  },
+  "dq_mode": null,
+  "direction": -1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}

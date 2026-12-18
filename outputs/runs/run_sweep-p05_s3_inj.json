@@ -1,0 +1,21 @@
+{
+  "run_id": "sweep-p05_s3_inj",
+  "seed": 3,
+  "is_control": false,
+  "cause": "segment",
+  "severity": "high",
+  "features": [
+    "monthly_charges"
+  ],
+  "tier": "high",
+  "segment": {
+    "name": "fiber",
+    "size_frac": 0.05
+  },
+  "dq_mode": null,
+  "direction": -1,
+  "n_batches": 40,
+  "batch_size": 500,
+  "onset": 15,
+  "pool": "monitoring"
+}
