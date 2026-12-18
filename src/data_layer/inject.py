@@ -25,6 +25,10 @@ PARAMS = {
 }
 
 INTEGER_COLS = {"tenure_months"}  # valid-value constraint: whole months
+def _round_int(x, rng):
+    """Round to whole numbers without losing the average shift."""
+    fl = np.floor(x)
+    return fl + (rng.random(len(x)) < (x - fl))
 
 # Calibrated low-severity values (written by experiments/01b_calibrate_severity.py)
 _p = Path("config/severity.yaml")
@@ -97,7 +101,7 @@ def inject(batch, cfg, strength, ref, rng):
 
                 # NEW: Keep integer columns as whole numbers after shifting
                 if f in INTEGER_COLS:
-                    out.loc[idx, f] = out.loc[idx, f].round()
+                 out.loc[idx, f] = _round_int(out.loc[idx, f].to_numpy(), rng)
 
             else:
                 q = PARAMS[cause]["cat_move_frac"][sev] * strength
