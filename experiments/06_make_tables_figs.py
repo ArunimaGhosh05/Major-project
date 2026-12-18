@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 R = Path("outputs/results")
-F = Path("outputs/figs")
+F = Path("outputs/figures")
 F.mkdir(parents=True, exist_ok=True)
 
 
