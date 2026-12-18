@@ -18,5 +18,5 @@ paths:
 reports: outputs/reports
 
 shap_tiers:
-  high: [contract, tenure_months, monthly_charges, internet_service]
-  low: [gender, phone_service, streaming_movies, total_charges]
+  high: [contract, dependents, tenure_months, monthly_charges]
+  low: [senior_citizen, streaming_tv, device_protection, phone_service]
